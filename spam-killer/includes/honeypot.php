@@ -2,7 +2,8 @@
 /**
  * Adds the honeypot field and the time-trap token to CF7 and Elementor forms.
  * The token is signed, so a stale cached page passes (it only ever looks "slow").
- * Hidden off-screen (not display:none, which some bots skip), out of tab order,
+ * Clipped to nothing (not display:none, which some bots skip; not left:-10000px,
+ * which makes right-to-left pages scroll 10000px sideways), out of tab order,
  * and hidden from screen readers. The check lives in modules.php.
  */
 
@@ -50,6 +51,6 @@ function js_script() {
 }
 
 function honeypot_html() {
-    return '<span aria-hidden="true" style="position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important;">'
+    return '<span aria-hidden="true" style="position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;">'
         . '<label>Leave this field empty <input type="text" name="' . esc_attr(HONEYPOT) . '" value="" tabindex="-1" autocomplete="off"></label></span>';
 }
